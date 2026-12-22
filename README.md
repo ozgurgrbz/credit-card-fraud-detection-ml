@@ -1,99 +1,63 @@
-# Credit Card Fraud Detection with Machine Learning
+# Credit Card Fraud Detection
 
-## Overview
+A reproducible machine-learning study comparing supervised and unsupervised approaches to identifying potentially fraudulent credit-card transactions.
 
-This project applies machine learning and anomaly detection techniques to identify fraudulent credit card transactions in a highly imbalanced financial dataset. The main goal is to compare unsupervised anomaly detection methods such as Isolation Forest and One-Class SVM for detecting rare fraud cases.
+## Models
 
-The project demonstrates data preprocessing, feature scaling, anomaly detection modeling, and performance evaluation using fraud detection metrics.
+- Logistic Regression — supervised baseline
+- XGBoost — supervised gradient-boosted trees
+- Isolation Forest — unsupervised anomaly detection
+- One-Class SVM — anomaly detection trained on normal transactions
 
----
+## Project structure
+
+```text
+credit-card-fraud-detection/
+├── data/
+│   └── creditcard.csv          # Download separately; not committed
+├── models/                     # Generated model artifacts
+├── fraud_detection.ipynb
+├── requirements.txt
+└── README.md
+```
 
 ## Dataset
 
-The project uses the Credit Card Fraud Detection dataset available on Kaggle:
+Download the public Credit Card Fraud Detection dataset (commonly distributed through Kaggle) and place `creditcard.csv` in the `data/` directory. The dataset is not included in this repository.
 
-* 284,807 total transactions
-* 492 fraudulent transactions
-* Highly imbalanced dataset
-* PCA-transformed features (V1–V28)
-* Additional features include transaction time and amount
+Expected columns include `Time`, `V1` through `V28`, `Amount`, and `Class`, where `Class=1` indicates fraud.
 
-Dataset link:
-https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+## Run locally
 
----
+```bash
+git clone https://github.com/ozgurgrbz/credit-card-fraud-detection-ml.git
+cd credit-card-fraud-detection-ml
 
-## Technologies Used
+python -m venv .venv
+# macOS/Linux:
+source .venv/bin/activate
+# Windows PowerShell:
+# .venv\Scripts\Activate.ps1
 
-* Python
-* pandas
-* NumPy
-* scikit-learn
-* matplotlib
-* Jupyter Notebook
-
----
-
-## Machine Learning Methods
-
-The following anomaly detection techniques are implemented:
-
-* Isolation Forest
-* One-Class SVM
-
-The project also includes:
-
-* Feature scaling
-* Data preprocessing
-* Class imbalance analysis
-* Confusion matrix evaluation
-* ROC-AUC analysis
-* Precision-Recall analysis
-
----
-
-## Project Structure
-
-```text
-credit-card-fraud-detection-ml/
-│
-├── fraud_detection.ipynb
-├── README.md
-├── requirements.txt
-├── images/
-└── data/
+pip install -r requirements.txt
+jupyter notebook
 ```
 
----
+Open `fraud_detection.ipynb` and run the cells from top to bottom.
 
-## Objectives
+## Methodology
 
-* Detect fraudulent transactions using anomaly detection
-* Compare Isolation Forest and One-Class SVM performance
-* Analyze challenges of highly imbalanced datasets
-* Evaluate model effectiveness using appropriate metrics
+- Stratified 60% training, 20% validation, and 20% test split.
+- `Amount` is transformed using `log1p` and replaced by `Amount_log`.
+- Model thresholds are selected on validation data by maximizing F1.
+- Final comparisons use the untouched test set.
+- Average precision (PR-AUC), ROC-AUC, precision, recall, F1, and confusion matrices are reported.
+- The selected model and threshold metadata are saved under `models/`.
 
----
+## Limitations
 
-## Results
+This is an educational portfolio project using an anonymized historical dataset. Its performance does not establish suitability for real financial transactions. The data may not represent current fraud patterns, and deployment would require additional validation, monitoring, privacy controls, security review, and domain expertise.
 
-The models successfully identified suspicious transactions while demonstrating the challenges of fraud detection in highly imbalanced datasets. Evaluation metrics such as ROC-AUC and Precision-Recall AUC were used to assess model performance.
+## Disclaimer
 
----
-
-## Future Improvements
-
-* Hyperparameter optimization
-* Deep learning approaches
-* Real-time fraud detection pipelines
-* Interactive dashboard visualization
-* Model deployment using Streamlit or Flask
-
----
-
-## Author
-
-Ozgur Gurbuz
-
-Master’s Student in Computer Science
-Chicago State University
+This project is for educational and demonstration purposes only. It is not a production fraud-prevention service or financial advice.
