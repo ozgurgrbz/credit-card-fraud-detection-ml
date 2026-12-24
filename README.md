@@ -1,6 +1,7 @@
 # Credit Card Fraud Detection
 
 Comparing anomaly detection and supervised learning on a highly imbalanced dataset (473 frauds in 283,726 transactions after removing duplicates, 0.17%).
+**[Open the interactive dashboard](https://ozgurgrbz.github.io/credit-card-fraud-detection-ml/)**
 
 ## Results (held-out test set)
 
